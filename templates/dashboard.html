@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+</head>
+<body>
+
+    <h2>My Cloud Storage</h2>
+    <a href="/logout">Logout</a>
+
+    <hr>
+
+    <h3>Upload File</h3>
+    <form action="/upload" method="POST" enctype="multipart/form-data">
+        <input type="file" name="file" required>
+        <button type="submit">Upload</button>
+    </form>
+
+    <hr>
+
+    <h3>Stored Files</h3>
+    <ul>
+        {% for file in files %}
+            <li>
+                {{ file }}
+                | <a href="/download/{{ file }}">Download</a>
+                | <a href="/delete/{{ file }}">Delete</a>
+            </li>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>
